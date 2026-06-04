@@ -1,26 +1,36 @@
 #include <iostream>
-#include "Expense.h"
 using namespace std;
+#include "FinanceTracker.h"
 
 int main() {
-    vector<Expense> expenses;
+
+    FinanceTracker financeTracker;
     int choice;
-
     while (true) {
-        cout << "\n1. Add Expense\n";
-        cout << "2. View Expenses\n";
-        cout << "3. Exit\n";
-        cout << "Choice: ";
-        cin >> choice;
+        cout << "==== FINANCE TRACKER ===="<<endl;
+        cout<<"1. Add Transaction"<<endl;
+        cout<<"2. View Transactions"<<endl;
+        cout<<"3. Show Ballance"<<endl;
+        cout<<"4. Exit"<<endl;
+        cout<<"Enter your choice:" << " " ;
+        cin>>choice;
+        switch(choice) {
+            case 1:
+                financeTracker.addTrans();
+                break;
+            case 2:
+                financeTracker.showTrans();
+                break;
+            case 3:
+                financeTracker.showBalance();
+                break;
+            case 4:
+                return 0;
+            default:
+                cout<<"Wrong choice"<<endl;
+        }
 
-        if (choice == 1)
-            addExpense(expenses);
-        else if (choice == 2)
-            viewExpenses(expenses);
-        else if (choice == 0)
-            break;
     }
-
 
     return 0;
 }
